@@ -12,6 +12,8 @@ export const metadata: Metadata = {
   manifest: "/bugun.webmanifest",
   appleWebApp: { capable: true, title: "Bugün", statusBarStyle: "default" },
   icons: { apple: "/logo-icon.png" },
+  // Eski iOS sürümleri için (Next yalnızca "mobile-web-app-capable" basıyor).
+  other: { "apple-mobile-web-app-capable": "yes" },
 };
 
 export const viewport: Viewport = {
