@@ -5,8 +5,8 @@
   "start_url": "/mypanel/bugun",
   "scope": "/mypanel/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#f2f2f7",
+  "theme_color": "#f2f2f7",
   "lang": "tr",
   "icons": [
     { "src": "/logo-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
