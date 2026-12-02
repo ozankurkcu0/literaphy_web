@@ -1,0 +1,108 @@
+/* iOS tarzı renk ve malzeme tokenları — sitenin geri kalanı yalnızca açık
+ * tema kullanıyor, ama bu sayfa telefonda uygulama gibi açıldığı için
+ * sistemin açık/koyu ayarını izler. */
+.root {
+  --ios-bg: #f2f2f7;
+  --ios-card: #ffffff;
+  --ios-fill: rgba(118, 118, 128, 0.12);
+  --ios-sep: rgba(60, 60, 67, 0.18);
+  --ios-label: #000000;
+  --ios-label2: rgba(60, 60, 67, 0.6);
+  --ios-label3: rgba(60, 60, 67, 0.3);
+  --ios-blue: #007aff;
+  --ios-red: #ff3b30;
+  --ios-green: #34c759;
+  --ios-bar: rgba(242, 242, 247, 0.72);
+  --ios-toast: rgba(255, 255, 255, 0.78);
+  --ios-ring-track: rgba(52, 199, 89, 0.18);
+
+  min-height: 100dvh;
+  background: var(--ios-bg);
+  color: var(--ios-label);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, var(--font-sans), sans-serif;
+  font-size: 17px;
+  line-height: 1.29;
+  letter-spacing: -0.01em;
+  -webkit-tap-highlight-color: transparent;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  .root {
+    --ios-bg: #000000;
+    --ios-card: #1c1c1e;
+    --ios-fill: rgba(118, 118, 128, 0.24);
+    --ios-sep: rgba(84, 84, 88, 0.6);
+    --ios-label: #ffffff;
+    --ios-label2: rgba(235, 235, 245, 0.6);
+    --ios-label3: rgba(235, 235, 245, 0.3);
+    --ios-blue: #0a84ff;
+    --ios-red: #ff453a;
+    --ios-green: #30d158;
+    --ios-bar: rgba(22, 22, 24, 0.72);
+    --ios-toast: rgba(44, 44, 46, 0.8);
+    --ios-ring-track: rgba(48, 209, 88, 0.22);
+    color-scheme: dark;
+  }
+}
+
+.bar {
+  background: var(--ios-bar);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  transition: box-shadow 200ms ease;
+}
+/* Kaydırma kenarı efekti: sabit çizgi yerine, içerik altına girince
+ * beliren yumuşak bir ayrım. */
+.barScrolled {
+  box-shadow: 0 0.5px 0 var(--ios-sep), 0 6px 16px -10px rgba(0, 0, 0, 0.25);
+}
+
+.toast {
+  background: var(--ios-toast);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.3), inset 0 0.5px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Basınca anında geri bildirim — bırakmayı beklemeden. */
+.press {
+  transition: transform 100ms ease-out, opacity 100ms ease-out;
+}
+.press:active {
+  transform: scale(0.96);
+}
+.pressFade:active {
+  opacity: 0.45;
+}
+
+.pager {
+  touch-action: pan-y;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .bar {
+    background: var(--ios-bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .toast {
+    background: var(--ios-card);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .root {
+    --ios-sep: rgba(60, 60, 67, 0.5);
+    --ios-label2: rgba(60, 60, 67, 0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press:active {
+    transform: none;
+    opacity: 0.6;
+  }
+}
