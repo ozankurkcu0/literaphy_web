@@ -1,6 +1,7 @@
 "use client";
 
-import { X } from "lucide-react";
+import { useState } from "react";
+import { ChevronRight, MapPin, Trash2, X } from "lucide-react";
 import { cardSurfaceClass, cn } from "@/lib/utils";
 import { TIMELINE_TYPE_META } from "@/lib/calisma-program-meta";
 import { WEEKDAYS } from "@/lib/calisma-program-constants";
@@ -68,7 +69,9 @@ export function WeeklyTimetable({
   const periods = buildPeriods(entries);
 
   return (
-    <div className={`${cardSurfaceClass} overflow-x-auto`}>
+    <>
+      <MobileDayList entries={entries} onEditEntry={onEditEntry} onDeleteEntry={onDeleteEntry} />
+      <div className={`${cardSurfaceClass} overflow-x-auto max-md:hidden`}>
       <table className="w-full min-w-[640px] table-fixed border-collapse text-left">
         <colgroup>
           <col className="w-16" />
@@ -136,6 +139,128 @@ export function WeeklyTimetable({
           ))}
         </tbody>
       </table>
+      </div>
+    </>
+  );
+}
+
+const SHORT_DAY: Record<Weekday, string> = {
+  Pazartesi: "Pzt",
+  Salı: "Sal",
+  Çarşamba: "Çar",
+  Perşembe: "Per",
+  Cuma: "Cum",
+  Cumartesi: "Cmt",
+  Pazar: "Paz",
+};
+
+const KIND_TINT: Record<string, string> = {
+  Ders: "#007aff",
+  Sınav: "#ff3b30",
+  Quiz: "#34c759",
+  Spor: "#ff9500",
+  Toplantı: "#af52de",
+  Diğer: "#ff2d55",
+};
+
+function todayWeekday(): Weekday {
+  // getDay(): 0 = Pazar
+  const index = (new Date().getDay() + 6) % 7;
+  return WEEKDAYS[index] ?? "Pazartesi";
+}
+
+/** Telefonda 7 sütunlu tablo yerine: gün seçici + o günün sıralı listesi. */
+function MobileDayList({
+  entries,
+  onEditEntry,
+  onDeleteEntry,
+}: {
+  entries: ClassScheduleEntry[];
+  onEditEntry: (entry: ClassScheduleEntry) => void;
+  onDeleteEntry: (entry: ClassScheduleEntry) => void;
+}) {
+  const [day, setDay] = useState<Weekday>(todayWeekday);
+  const today = todayWeekday();
+  const dayEntries = entries
+    .filter((entry) => entry.weekday === day)
+    .sort((a, b) => timeToMinutes(a.startTime) - timeToMinutes(b.startTime));
+
+  return (
+    <div className="flex flex-col gap-3 md:hidden">
+      <div role="tablist" aria-label="Gün" className="grid grid-cols-7 gap-0.5 rounded-[9px] bg-[rgba(118,118,128,0.12)] p-0.5">
+        {WEEKDAYS.map((weekday) => {
+          const active = weekday === day;
+          const count = entries.filter((entry) => entry.weekday === weekday).length;
+          return (
+            <button
+              key={weekday}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              aria-label={weekday}
+              onClick={() => setDay(weekday)}
+              className={cn(
+                "relative flex h-[34px] flex-col items-center justify-center rounded-[7px] text-[13px] transition-[background-color,box-shadow] duration-200",
+                active ? "bg-white font-semibold shadow-[0_3px_8px_rgba(0,0,0,0.12),0_3px_1px_rgba(0,0,0,0.04)]" : "font-medium",
+                weekday === today && !active && "text-[#007aff]",
+              )}
+            >
+              {SHORT_DAY[weekday]}
+              {count > 0 && (
+                <span aria-hidden className={cn("absolute bottom-[3px] size-[3px] rounded-full", active ? "bg-black/40" : "bg-black/25")} />
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      <p className="px-4 pt-2 text-[13px] text-[rgba(60,60,67,0.6)] uppercase">
+        {day}
+        {day === today ? " · Bugün" : ""}
+      </p>
+
+      {dayEntries.length === 0 ? (
+        <div className="rounded-[12px] bg-white px-4 py-8 text-center text-[15px] text-[rgba(60,60,67,0.6)]">Bu gün için kayıt yok.</div>
+      ) : (
+        <ul className="overflow-hidden rounded-[12px] bg-white">
+          {dayEntries.map((entry, index) => (
+            <li key={entry.entryId} className="flex items-stretch pl-4">
+              <button
+                type="button"
+                onClick={() => onEditEntry(entry)}
+                className="flex min-h-[60px] min-w-0 flex-1 items-center gap-3 py-2.5 text-left"
+                style={index > 0 ? { boxShadow: "inset 0 0.5px 0 rgba(60,60,67,0.18)" } : undefined}
+                aria-label={`${entry.courseName} kaydını düzenle`}
+              >
+                <span aria-hidden className="h-9 w-1 shrink-0 rounded-full" style={{ background: KIND_TINT[entry.kind] ?? "#8e8e93" }} />
+                <span className="w-[46px] shrink-0 text-[13px] leading-[17px] tabular-nums">
+                  <span className="block font-semibold">{entry.startTime}</span>
+                  <span className="block text-[rgba(60,60,67,0.6)]">{entry.endTime}</span>
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[17px] leading-[22px]">{entry.courseName}</span>
+                  {(entry.location || entry.note) && (
+                    <span className="flex items-center gap-1 truncate text-[13px] text-[rgba(60,60,67,0.6)]">
+                      {entry.location && <MapPin className="size-3 shrink-0" aria-hidden />}
+                      <span className="truncate">{[entry.location, entry.note].filter(Boolean).join(" · ")}</span>
+                    </span>
+                  )}
+                </span>
+                <ChevronRight className="size-4 shrink-0 text-[rgba(60,60,67,0.3)]" strokeWidth={2.4} aria-hidden />
+              </button>
+              <button
+                type="button"
+                onClick={() => onDeleteEntry(entry)}
+                className="flex w-12 shrink-0 items-center justify-center text-[#ff3b30]"
+                style={index > 0 ? { boxShadow: "inset 0 0.5px 0 rgba(60,60,67,0.18)" } : undefined}
+                aria-label={`${entry.courseName} kaydını sil`}
+              >
+                <Trash2 className="size-[18px]" aria-hidden />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

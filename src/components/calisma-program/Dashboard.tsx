@@ -242,7 +242,7 @@ export function CalismaProgramDashboard() {
           )}
 
           <section className={`${cardSurfaceClass} p-5`}>
-            <p className="mb-4 text-[14px] font-semibold text-foreground">Bugünün Programı</p>
+            <p className="mb-4 text-[14px] font-semibold text-foreground max-md:text-[17px] max-md:tracking-[-0.02em]">Bugünün Programı</p>
             {classEntries === null ? (
               <p className="text-[13.5px] text-foreground-muted">Yükleniyor…</p>
             ) : todayTimeline.length === 0 ? (
@@ -274,7 +274,7 @@ export function CalismaProgramDashboard() {
 
           <section className={`${cardSurfaceClass} p-5`}>
             <div className="mb-4 flex items-center justify-between">
-              <p className="text-[14px] font-semibold text-foreground">Yapılacaklar</p>
+              <p className="text-[14px] font-semibold text-foreground max-md:text-[17px] max-md:tracking-[-0.02em]">Yapılacaklar</p>
               {todayTodos.length > 0 && (
                 <p className="text-[12px] text-foreground-muted">
                   {doneCount}/{todayTodos.length} tamamlandı
@@ -369,7 +369,7 @@ export function CalismaProgramDashboard() {
 
           <section className={`${cardSurfaceClass} p-5`}>
             <div className="mb-4 flex items-center justify-between">
-              <p className="text-[14px] font-semibold text-foreground">Bu Haftanın Notları</p>
+              <p className="text-[14px] font-semibold text-foreground max-md:text-[17px] max-md:tracking-[-0.02em]">Bu Haftanın Notları</p>
               <p className="text-[12px] text-foreground-muted">{weekRangeLabel(weekStart)}</p>
             </div>
 
@@ -436,7 +436,7 @@ export function CalismaProgramDashboard() {
           </section>
 
           <section className={`${cardSurfaceClass} p-5`}>
-            <p className="mb-4 text-[14px] font-semibold text-foreground">Yaklaşan Etkinlikler</p>
+            <p className="mb-4 text-[14px] font-semibold text-foreground max-md:text-[17px] max-md:tracking-[-0.02em]">Yaklaşan Etkinlikler</p>
             {events === null ? (
               <p className="text-[13.5px] text-foreground-muted">Yükleniyor…</p>
             ) : upcomingEvents.length === 0 ? (
