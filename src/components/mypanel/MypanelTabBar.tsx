@@ -39,7 +39,7 @@ const TABS: Tab[] = [
   { href: "/mypanel/calismaprogram", label: "Özet", icon: LayoutGrid, match: (p) => p === "/mypanel/calismaprogram" },
   {
     href: "/mypanel/calismaprogram/program",
-    label: "Ders Programı",
+    label: "Program",
     icon: CalendarDays,
     match: (p) => p.startsWith("/mypanel/calismaprogram/program"),
   },
@@ -83,6 +83,22 @@ export function MypanelTabBar() {
   const moreActive = MORE.some((m) => (m.href === "/mypanel" ? pathname === "/mypanel" : pathname.startsWith(m.href)));
   const adaptive = pathname === "/mypanel/bugun";
 
+  // Dokunur dokunmaz cam mercek hedef sekmeye kaysın; sayfa yüklenmesini
+  // beklemeyelim. Yol değişince (ya da dokunma iptal olunca) bırakılır.
+  const [pressedHref, setPressedHref] = useState<string | null>(null);
+  useEffect(() => setPressedHref(null), [pathname]);
+
+  // Sekmelerin sayfalarını baştan önceden yükle: geçiş anında olsun.
+  useEffect(() => {
+    for (const tab of TABS) router.prefetch(tab.href);
+    for (const item of MORE) router.prefetch(item.href);
+  }, [router]);
+
+  const routeIndex = TABS.findIndex((tab) => tab.match(pathname));
+  const pressedIndex = pressedHref ? TABS.findIndex((tab) => tab.href === pressedHref) : -1;
+  const activeIndex =
+    pressedIndex >= 0 ? pressedIndex : moreOpen || moreActive ? TABS.length : routeIndex >= 0 ? routeIndex : -1;
+
   async function logout() {
     await fetch("/api/mypanel/logout", { method: "POST" }).catch(() => {});
     router.replace("/mypanel/giris");
@@ -96,45 +112,61 @@ export function MypanelTabBar() {
 
   return (
     <div className={cn(s.bar, adaptive && s.adaptive, "md:hidden")}>
-      {/* sabit çubuğun altında kalan içerik için boşluk */}
-      <div aria-hidden className="h-[calc(52px+env(safe-area-inset-bottom))]" />
+      {/* yüzen çubuğun altında kalan içerik için boşluk */}
+      <div aria-hidden className="h-[calc(62px+12px+max(env(safe-area-inset-bottom),12px))]" />
 
       <nav
         aria-label="Panel menüsü"
-        className={cn(s.material, "fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)]")}
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(env(safe-area-inset-bottom),12px)]"
       >
-        <ul className="mx-auto grid max-w-xl grid-cols-5">
-          {TABS.map((tab) => {
-            const active = tab.match(pathname);
-            const Icon = tab.icon;
-            return (
-              <li key={tab.href} className="min-w-0">
-                <Link
-                  href={tab.href}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(s.tab, "flex h-[52px] flex-col items-center justify-center gap-0.5")}
-                  style={{ color: active ? "var(--tb-active)" : "var(--tb-ink)" }}
-                >
-                  <Icon className="size-[24px]" strokeWidth={active ? 2.3 : 1.9} aria-hidden />
-                  <span className="max-w-full truncate px-0.5 text-[10px] font-medium tracking-[0.01em]">{tab.label}</span>
-                </Link>
-              </li>
-            );
-          })}
-          <li className="min-w-0">
-            <button
-              type="button"
-              onClick={() => setMoreOpen(true)}
-              aria-haspopup="dialog"
-              aria-expanded={moreOpen}
-              className={cn(s.tab, "flex h-[52px] w-full flex-col items-center justify-center gap-0.5")}
-              style={{ color: moreActive || moreOpen ? "var(--tb-active)" : "var(--tb-ink)" }}
-            >
-              <MoreHorizontal className="size-[24px]" strokeWidth={moreActive ? 2.3 : 1.9} aria-hidden />
-              <span className="text-[10px] font-medium tracking-[0.01em]">Daha Fazla</span>
-            </button>
-          </li>
-        </ul>
+        <div className={cn(s.glass, "pointer-events-auto relative mx-auto h-[62px] max-w-md rounded-full p-1")}>
+          {/* Seçili sekmenin altındaki cam mercek: yaylı, kesilebilir hareket. */}
+          {activeIndex >= 0 && (
+            <motion.span
+              aria-hidden
+              className={cn(s.lens, "absolute top-1 bottom-1 left-1 rounded-full")}
+              style={{ width: "calc((100% - 8px) / 5)" }}
+              initial={false}
+              animate={{ x: `${activeIndex * 100}%` }}
+              transition={{ type: "spring", bounce: 0.18, duration: 0.38 }}
+            />
+          )}
+          <ul className="relative grid h-full grid-cols-5">
+            {TABS.map((tab, index) => {
+              const active = index === activeIndex;
+              const Icon = tab.icon;
+              return (
+                <li key={tab.href} className="min-w-0">
+                  <Link
+                    href={tab.href}
+                    prefetch
+                    aria-current={tab.match(pathname) ? "page" : undefined}
+                    onPointerDown={() => setPressedHref(tab.href)}
+                    onPointerCancel={() => setPressedHref(null)}
+                    className={cn(s.tab, "flex h-full flex-col items-center justify-center gap-0.5 rounded-full")}
+                    style={{ color: active ? "var(--tb-active)" : "var(--tb-ink)" }}
+                  >
+                    <Icon className="size-[23px]" strokeWidth={active ? 2.3 : 1.9} aria-hidden />
+                    <span className="max-w-full truncate px-0.5 text-[10px] font-semibold tracking-[0.01em]">{tab.label}</span>
+                  </Link>
+                </li>
+              );
+            })}
+            <li className="min-w-0">
+              <button
+                type="button"
+                onClick={() => setMoreOpen(true)}
+                aria-haspopup="dialog"
+                aria-expanded={moreOpen}
+                className={cn(s.tab, "flex h-full w-full flex-col items-center justify-center gap-0.5 rounded-full")}
+                style={{ color: activeIndex === TABS.length ? "var(--tb-active)" : "var(--tb-ink)" }}
+              >
+                <MoreHorizontal className="size-[23px]" strokeWidth={activeIndex === TABS.length ? 2.3 : 1.9} aria-hidden />
+                <span className="text-[10px] font-semibold tracking-[0.01em]">Daha Fazla</span>
+              </button>
+            </li>
+          </ul>
+        </div>
       </nav>
 
       <AnimatePresence>
@@ -155,7 +187,7 @@ export function MypanelTabBar() {
               role="dialog"
               aria-modal="true"
               aria-label="Daha fazla"
-              className="fixed inset-x-0 bottom-0 z-50 rounded-t-[14px] pb-[calc(env(safe-area-inset-bottom)+12px)] shadow-[0_-10px_40px_-12px_rgba(0,0,0,0.35)]"
+              className="fixed inset-x-2 bottom-[max(env(safe-area-inset-bottom),8px)] z-50 rounded-[32px] pb-4 shadow-[0_10px_50px_-12px_rgba(0,0,0,0.4)]"
               style={{ background: "var(--tb-sheet)", color: "var(--tb-label)" }}
               initial={{ y: "100%" }}
               animate={{ y: 0 }}
