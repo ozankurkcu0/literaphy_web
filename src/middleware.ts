@@ -101,8 +101,12 @@ export async function middleware(request: NextRequest) {
   // başlarına requireCalismaProgramSession() ile kontrol yapıyor (bkz.
   // calisma-program-session-guard.ts) — o kontrolleri değiştirmemek için,
   // eksikse burada sessizce geçerli bir oturum çerezi basılır.
+  // /mypanel/bugun (telefon için günlük planlayıcı) de aynı
+  // /api/calisma-program/* verisini kullandığı için aynı çerezi alır.
   const isCalismaProgramRoute =
-    pathname === "/mypanel/calismaprogram" || pathname.startsWith("/mypanel/calismaprogram/");
+    pathname === "/mypanel/calismaprogram" ||
+    pathname.startsWith("/mypanel/calismaprogram/") ||
+    pathname === "/mypanel/bugun";
 
   if (isCalismaProgramRoute) {
     const token = request.cookies.get(CALISMA_PROGRAM_SESSION_COOKIE_NAME)?.value;

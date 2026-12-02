@@ -1,0 +1,24 @@
+import type { Metadata, Viewport } from "next";
+import { DayPlanner } from "@/components/bugun/DayPlanner";
+
+// Kendi şifresi yok — /mypanel'in ortak dış kapısı (bkz.
+// /mypanel/(panel)/layout.tsx) yeterli. Middleware, /api/calisma-program/*
+// route'larının beklediği oturum çerezini bu sayfa için de basıyor.
+export const metadata: Metadata = {
+  title: "Bugün",
+  robots: { index: false, follow: false },
+  // Telefonda "Ana ekrana ekle" ile açılınca doğrudan bu sayfadan,
+  // tarayıcı çubuğu olmadan başlasın.
+  manifest: "/bugun.webmanifest",
+  appleWebApp: { capable: true, title: "Bugün", statusBarStyle: "default" },
+  icons: { apple: "/logo-icon.png" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+  viewportFit: "cover",
+};
+
+export default function BugunPage() {
+  return <DayPlanner />;
+}
