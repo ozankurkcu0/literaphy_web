@@ -745,7 +745,7 @@ export function DayPlanner() {
       </div>
 
       {/* geri bildirim kapsülü */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-4 pb-[calc(env(safe-area-inset-bottom)+68px)] md:pb-[calc(env(safe-area-inset-bottom)+16px)]">
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-4 pb-[calc(max(env(safe-area-inset-bottom),12px)+84px)] md:pb-[calc(env(safe-area-inset-bottom)+16px)]">
         <AnimatePresence>
           {toast ? (
             <motion.div
