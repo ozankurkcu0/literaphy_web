@@ -76,6 +76,21 @@ function project(velocity: number, rate = 0.998) {
   return ((velocity / 1000) * rate) / (1 - rate);
 }
 
+// iPhone uygulamasında (mobile/ klasöründeki Capacitor kabuğu) yerel
+// titreşim motoru kullanılır; tarayıcıda destekleniyorsa Vibration API.
+interface CapacitorBridge {
+  isNativePlatform?: () => boolean;
+  Plugins?: { Haptics?: { impact?: (opts: { style: "LIGHT" | "MEDIUM" | "HEAVY" }) => Promise<void> } };
+}
+function hapticTap() {
+  const cap = (window as unknown as { Capacitor?: CapacitorBridge }).Capacitor;
+  if (cap?.isNativePlatform?.() && cap.Plugins?.Haptics?.impact) {
+    void cap.Plugins.Haptics.impact({ style: "LIGHT" }).catch(() => {});
+    return;
+  }
+  navigator.vibrate?.(8);
+}
+
 type LoadState = "loading" | "ready" | "unconfigured" | "error";
 interface Toast {
   id: number;
@@ -375,7 +390,7 @@ export function DayPlanner() {
   }
 
   function toggleDone(item: ScheduleEvent) {
-    if (!item.done) navigator.vibrate?.(8);
+    if (!item.done) hapticTap();
     void patchEvent(item.eventId, { done: !item.done });
   }
 
