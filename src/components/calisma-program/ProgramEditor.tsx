@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { ChevronDown, Info, Plus } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -23,6 +23,7 @@ const EMPTY_ENTRY: ClassScheduleEntryInput = {
 };
 
 export function CalismaProgramProgramEditor() {
+  const formRef = useRef<HTMLFormElement>(null);
   const [entries, setEntries] = useState<ClassScheduleEntry[] | null>(null);
   const [source, setSource] = useState<Source>("sheets");
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -63,6 +64,10 @@ export function CalismaProgramProgramEditor() {
 
   function startEdit(entry: ClassScheduleEntry) {
     setEditingEntryId(entry.entryId);
+    // Telefonda form listenin altında kalıyor; düzenlemeye dokununca forma kaydır.
+    if (window.matchMedia("(max-width: 767.98px)").matches) {
+      requestAnimationFrame(() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
     setFormValues({
       weekday: entry.weekday,
       startTime: entry.startTime,
@@ -151,8 +156,8 @@ export function CalismaProgramProgramEditor() {
             <WeeklyTimetable entries={entries ?? []} onEditEntry={startEdit} onDeleteEntry={handleDelete} />
           )}
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4 rounded-lg border border-hairline bg-surface p-5">
-            <p className="text-[14px] font-semibold text-foreground">{editingEntryId ? "Kaydı düzenle" : "Programa ekle"}</p>
+          <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-4 rounded-lg border border-hairline bg-surface p-5 max-md:scroll-mt-16">
+            <p className="text-[14px] font-semibold text-foreground max-md:text-[17px] max-md:tracking-[-0.02em]">{editingEntryId ? "Kaydı düzenle" : "Programa ekle"}</p>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div className="flex flex-col gap-2">

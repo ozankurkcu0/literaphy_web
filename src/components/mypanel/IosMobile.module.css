@@ -1,0 +1,211 @@
+/* Telefon görünümü için ortak iOS katmanı (Çalışma Programım ve Yağmur'un
+ * Programı kabukları). Kurallar yalnızca md kırılımının altında çalışır, bu
+ * yüzden masaüstü görünümü olduğu gibi kalır. CSS modülleri Tailwind
+ * katmanlarının dışında olduğu için buradaki kurallar yardımcı sınıfları
+ * ezebilir; bileşenlere tek tek max-md: yazmaya gerek kalmaz. */
+
+.root {
+  --ios-bg: #f2f2f7;
+  --ios-card: #ffffff;
+  --ios-fill: rgba(118, 118, 128, 0.12);
+  --ios-sep: rgba(60, 60, 67, 0.18);
+  --ios-label: #000000;
+  --ios-label2: rgba(60, 60, 67, 0.6);
+  --ios-label3: rgba(60, 60, 67, 0.3);
+  --ios-tint: #007aff;
+  --ios-red: #ff3b30;
+  --ios-bar: rgba(242, 242, 247, 0.72);
+}
+
+.yagmur {
+  --ios-tint: #ff2d55;
+}
+
+@media (max-width: 767.98px) {
+  .root {
+    background: var(--ios-bg);
+    color: var(--ios-label);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, var(--font-sans), sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    letter-spacing: -0.01em;
+  }
+
+  /* Gezinme çubuğu: yarı saydam malzeme, ortada küçük başlık. Çizgi yerine
+   * içerik altına girince beliren kaydırma kenarı efekti. */
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    border-bottom-color: transparent !important;
+    background: var(--ios-bar) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    padding-top: env(safe-area-inset-top);
+    transition: box-shadow 200ms ease;
+  }
+  .barScrolled {
+    box-shadow: 0 0.5px 0 var(--ios-sep);
+  }
+  .barTitle {
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 200ms ease, transform 200ms ease;
+  }
+  .barScrolled .barTitle {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Büyük başlık: 34px kalın, boyuta özel sıkı harf aralığı. */
+  .root main h1 {
+    font-size: 34px;
+    line-height: 41px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--ios-label);
+  }
+  .root main h1 + p {
+    margin-top: 2px;
+    font-size: 15px;
+    line-height: 20px;
+    color: var(--ios-label2);
+  }
+  .root main h2 {
+    font-size: 20px;
+    line-height: 25px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ios-label);
+  }
+
+  /* Gruplu kart: kenarlıksız beyaz, 12px köşe. */
+  .root :global(.ios-card),
+  .root main > div > form:global(.rounded-lg.border),
+  .root main > div > :global(.rounded-lg.border.border-hairline.bg-surface) {
+    background: var(--ios-card);
+    border-color: transparent;
+    border-radius: 12px;
+    box-shadow: none;
+  }
+  /* Kart içindeki satırlar: kenarlık yerine yalnızca dolgu. */
+  .root main :global(.ios-card) li:global(.rounded-lg.border) {
+    border-color: transparent;
+    border-radius: 10px;
+  }
+  .root main :global(.ios-card) li:global(.rounded-lg.border.border-hairline:not(.bg-surface)) {
+    background: rgba(118, 118, 128, 0.06);
+  }
+
+  .root :global(.ios-heading) {
+    font-size: 20px;
+    line-height: 25px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ios-label);
+  }
+  .root :global(.ios-subtle) {
+    color: var(--ios-label2);
+  }
+
+  /* Form alanları: dolgu renkli, kenarlıksız. 17px yazı iOS'un odaklanınca
+   * sayfayı yakınlaştırmasını da engeller. */
+  .root :global(.ios-input) {
+    background: var(--ios-fill);
+    border-color: transparent;
+    border-radius: 10px;
+    font-size: 17px;
+    color: var(--ios-label);
+  }
+  .root :global(.ios-input):focus {
+    border-color: transparent;
+    box-shadow: 0 0 0 2px var(--ios-tint);
+  }
+  .root main label {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ios-label2);
+    padding-left: 4px;
+  }
+
+  /* Birincil eylem: tam genişlikte değil ama sistem mavisinde dolu düğme. */
+  .root main form button[type="submit"] {
+    background: var(--ios-tint);
+    color: #ffffff;
+    border-color: transparent;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    min-height: 44px;
+    box-shadow: none;
+    transition: transform 100ms ease-out, opacity 100ms ease-out;
+  }
+  .root main form button[type="submit"]:active {
+    transform: scale(0.97);
+  }
+  .root main form button[type="submit"]:disabled {
+    opacity: 0.35;
+  }
+
+  /* Dokunmatik ekranda üzerine gelme yok: yalnızca hover ile beliren
+   * sil/düzenle düğmeleri telefonda hep görünsün. */
+  .root :global(.group-hover\:opacity-100) {
+    opacity: 1;
+  }
+
+  /* Basınca anında geri bildirim. */
+  .root main button:not([type="submit"]):active,
+  .root main a:active {
+    opacity: 0.55;
+  }
+
+  /* Bilgi / hata kutuları */
+  .root main :global(.border-danger\/30) {
+    border-color: transparent;
+    border-radius: 12px;
+    background: rgba(255, 59, 48, 0.1);
+    color: var(--ios-red);
+  }
+
+  /* Yağmur kartları: pembe kenarlık ve gölge yerine sade gruplu kart. */
+  .yagmur main :global(.rounded-2xl.border-pink-200\/70) {
+    border-color: transparent;
+    border-radius: 12px;
+    box-shadow: none;
+  }
+  .yagmur main :global(.bg-white\/70),
+  .yagmur main :global(.bg-white\/60) {
+    background: var(--ios-card);
+  }
+  .yagmur main h1 {
+    color: var(--ios-label);
+  }
+  .yagmur main h1 + p {
+    color: var(--ios-label2);
+  }
+  .yagmur main form button[type="submit"] {
+    min-height: 32px;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 767.98px) and (prefers-reduced-transparency: reduce) {
+  .bar {
+    background: var(--ios-bg) !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (max-width: 767.98px) and (prefers-contrast: more) {
+  .root {
+    --ios-sep: rgba(60, 60, 67, 0.5);
+    --ios-label2: rgba(60, 60, 67, 0.85);
+  }
+}
+
+@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
+  .root main form button[type="submit"]:active {
+    transform: none;
+  }
+}

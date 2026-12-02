@@ -156,7 +156,7 @@ export function PlaylistTracker() {
           ) : (
             <>
               <section className={`${cardSurfaceClass} p-5`}>
-                <p className="mb-4 text-[14px] font-semibold text-foreground">
+                <p className="mb-4 text-[14px] font-semibold text-foreground max-md:text-[17px] max-md:tracking-[-0.02em]">
                   Devam Edenler {inProgress.length > 0 ? `(${inProgress.length})` : ""}
                 </p>
                 {inProgress.length === 0 ? (
@@ -178,7 +178,7 @@ export function PlaylistTracker() {
 
               {completed.length > 0 && (
                 <section className={`${cardSurfaceClass} p-5`}>
-                  <p className="mb-4 text-[14px] font-semibold text-foreground">Tamamlananlar ({completed.length})</p>
+                  <p className="mb-4 text-[14px] font-semibold text-foreground max-md:text-[17px] max-md:tracking-[-0.02em]">Tamamlananlar ({completed.length})</p>
                   <ul className="flex flex-col gap-3">
                     {completed.map((playlist) => (
                       <PlaylistRow
@@ -196,7 +196,7 @@ export function PlaylistTracker() {
           )}
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-4 rounded-lg border border-hairline bg-surface p-5">
-            <p className="text-[14px] font-semibold text-foreground">Yeni playlist ekle</p>
+            <p className="text-[14px] font-semibold text-foreground max-md:text-[17px] max-md:tracking-[-0.02em]">Yeni playlist ekle</p>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Input

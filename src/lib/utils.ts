@@ -50,12 +50,12 @@ export function slugify(input: string): string {
 }
 
 export const inputBaseClass =
-  "w-full rounded-md border border-hairline bg-surface px-4 text-[15px] text-foreground placeholder:text-foreground-muted outline-none transition-[border-color,box-shadow,opacity] duration-150 ease-out focus:border-accent focus:shadow-[0_0_0_3px_var(--color-accent-glow)] disabled:cursor-not-allowed disabled:opacity-50";
+  "ios-input w-full rounded-md border border-hairline bg-surface px-4 text-[15px] text-foreground placeholder:text-foreground-muted outline-none transition-[border-color,box-shadow,opacity] duration-150 ease-out focus:border-accent focus:shadow-[0_0_0_3px_var(--color-accent-glow)] disabled:cursor-not-allowed disabled:opacity-50";
 
 // Shared "glass card" seam — a hairline border plus a 1px inset top highlight
 // so surfaces catch light like a physical panel instead of reading as a flat div.
 export const cardSurfaceClass =
-  "rounded-lg border border-hairline bg-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]";
+  "ios-card rounded-lg border border-hairline bg-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]";
 
 export function readingTime(text: string): number {
   const wordsPerMinute = 200;

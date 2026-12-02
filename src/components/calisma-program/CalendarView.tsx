@@ -252,7 +252,7 @@ export function CalismaProgramCalendar() {
             </div>
 
             <div className={`${cardSurfaceClass} flex flex-col p-5`}>
-              <p className="mb-4 text-[14px] font-semibold text-foreground capitalize">{selectedLabel}</p>
+              <p className="mb-4 text-[14px] font-semibold text-foreground max-md:text-[17px] max-md:tracking-[-0.02em] capitalize">{selectedLabel}</p>
 
               {selectedEvents.length === 0 ? (
                 <p className="mb-4 text-[13.5px] text-foreground-muted">Bu gün için henüz bir şey yok.</p>
