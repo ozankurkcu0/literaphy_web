@@ -1,0 +1,15 @@
+{
+  "name": "Bugün — Günlük Planım",
+  "short_name": "Bugün",
+  "description": "Günlük yapılacaklar ve hafta planı (Çalışma Programı ile aynı veriler).",
+  "start_url": "/mypanel/bugun",
+  "scope": "/mypanel/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "tr",
+  "icons": [
+    { "src": "/logo-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

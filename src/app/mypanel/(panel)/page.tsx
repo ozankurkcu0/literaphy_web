@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, GraduationCap, Heart } from "lucide-react";
+import { ArrowRight, CalendarCheck, GraduationCap, Heart } from "lucide-react";
 import { MypanelLogoutButton } from "@/components/mypanel/LogoutButton";
 import { cardSurfaceClass, cn } from "@/lib/utils";
 
@@ -10,6 +10,12 @@ export const metadata: Metadata = {
 };
 
 const PANEL_LINKS = [
+  {
+    href: "/mypanel/bugun",
+    label: "Bugün",
+    description: "Telefon için günlük yapılacaklar ve hafta planı.",
+    icon: CalendarCheck,
+  },
   {
     href: "/mypanel/calismaprogram",
     label: "Çalışma Programım",
