@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { MypanelTabBar } from "@/components/mypanel/MypanelTabBar";
 import { requireMypanelSession } from "@/lib/mypanel-session-guard";
 
 export default async function MypanelLayout({ children }: { children: React.ReactNode }) {
@@ -11,5 +12,12 @@ export default async function MypanelLayout({ children }: { children: React.Reac
   // kendi (panel) layout'unda kontrol edilir.
   if (!authorized) redirect("/mypanel/giris");
 
-  return <>{children}</>;
+  // Telefonda alt sekme çubuğu: ana ekrana eklenen uygulamadan tüm panel
+  // sayfalarına geçilebilsin (masaüstünde gizli).
+  return (
+    <>
+      {children}
+      <MypanelTabBar />
+    </>
+  );
 }

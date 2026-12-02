@@ -33,7 +33,7 @@ export function CalismaProgramShell({ children }: { children: React.ReactNode })
             Çalışma Programım
           </Link>
 
-          <nav className="flex items-center gap-1">
+          <nav className="hidden items-center gap-1 md:flex">
             {NAV_ITEMS.map((item) => {
               const active =
                 item.href === "/mypanel/calismaprogram" ? pathname === "/mypanel/calismaprogram" : pathname?.startsWith(item.href);
@@ -64,7 +64,7 @@ export function CalismaProgramShell({ children }: { children: React.ReactNode })
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-5 py-8">{children}</main>
+      <main className="mx-auto max-w-6xl px-4 py-6 md:px-5 md:py-8">{children}</main>
     </div>
   );
 }
