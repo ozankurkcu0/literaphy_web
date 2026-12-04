@@ -4,10 +4,32 @@ import { Lock } from "lucide-react";
 import { MypanelLoginForm } from "@/components/mypanel/LoginForm";
 import { cardSurfaceClass } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Giriş",
-  robots: { index: false, follow: false },
-};
+interface LoginPageProps {
+  searchParams: Promise<{ next?: string | string[] }>;
+}
+
+// Telefonda oturum yokken /mypanel/bugun açılınca middleware buraya
+// (?next=/mypanel/bugun) yönlendirir. Safari'de "Ana Ekrana Ekle" bu
+// sayfadayken yapılırsa sitenin genel manifest'i (start_url "/") yerine
+// Bugün'ünkü kullanılsın; yoksa ana ekran ikonu literaphy.com'u açıyor.
+export async function generateMetadata({ searchParams }: LoginPageProps): Promise<Metadata> {
+  const { next } = await searchParams;
+  const target = Array.isArray(next) ? next[0] : next;
+  const isBugun = target === "/mypanel/bugun" || target?.startsWith("/mypanel/bugun?") === true;
+
+  return {
+    title: "Giriş",
+    robots: { index: false, follow: false },
+    ...(isBugun
+      ? {
+          manifest: "/bugun.webmanifest",
+          appleWebApp: { capable: true, title: "Bugün", statusBarStyle: "default" as const },
+          icons: { apple: "/logo-icon.png" },
+          other: { "apple-mobile-web-app-capable": "yes" },
+        }
+      : {}),
+  };
+}
 
 export default function MypanelLoginPage() {
   return (
