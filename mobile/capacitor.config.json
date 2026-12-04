@@ -1,0 +1,29 @@
+{
+  "appId": "com.literaphy.bugun",
+  "appName": "Bugün",
+  "webDir": "www",
+  "appendUserAgent": "LiteraphyBugunApp",
+  "backgroundColor": "#f2f2f7",
+  "server": {
+    "url": "https://www.literaphy.com/mypanel/bugun",
+    "allowNavigation": ["www.literaphy.com", "literaphy.com"],
+    "errorPath": "offline.html"
+  },
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": true,
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "launchAutoHide": true,
+      "backgroundColor": "#f2f2f7",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "overlaysWebView": true,
+      "style": "DEFAULT"
+    }
+  }
+}
